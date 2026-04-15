@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradeX — Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- ══════════════ LOGIN PAGE ══════════════ -->
+<div class="page active" id="loginPage">
+  <div class="login-wrapper">
+
+    <div class="login-brand">
+      <div class="brand-badge">✦ Student Portal</div>
+      <div class="brand-title">Grade<br>X</div>
+      <p class="brand-desc">Your academic companion. Calculate SGPA, track CGPA, and stay on top of your performance every semester.</p>
+      <div class="brand-stats">
+        <div class="stat">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Semesters</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10.0</div>
+          <div class="stat-label">Max SGPA</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">GPA</div>
+          <div class="stat-label">Formula Based</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="card-title">Welcome 👋</div>
+      <div class="card-sub">Enter your details to get started</div>
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="inp-name" type="text" placeholder="e.g. Arjun Sharma">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Roll Number</label>
+        <input class="form-input" id="inp-roll" type="text" placeholder="e.g. 21CS045">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Department / Branch</label>
+        <select class="form-input" id="inp-branch">
+          <option value="">Select Branch</option>
+          <option>Computer Science &amp; Engg.</option>
+          <option>Electronics &amp; Comm.</option>
+          <option>Mechanical Engg.</option>
+          <option>Civil Engg.</option>
+          <option>Information Technology</option>
+          <option>Electrical Engg.</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Current Semester</label>
+        <select class="form-input" id="inp-sem">
+          <option value="">Select Semester</option>
+          <option>Semester 1</option>
+          <option>Semester 2</option>
+          <option>Semester 3</option>
+          <option>Semester 4</option>
+          <option>Semester 5</option>
+          <option>Semester 6</option>
+          <option>Semester 7</option>
+          <option>Semester 8</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" onclick="doLogin()">
+        <span>Enter Portal →</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD PAGE ══════════════ -->
+<div class="page" id="dashPage">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">GradeX</div>
+    <div class="nav-user">
+      <div class="nav-avatar" id="nav-avatar">AB</div>
+      <div>
+        <div class="nav-name" id="nav-name">Student</div>
+        <div class="nav-class" id="nav-class">—</div>
+      </div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Hello, <span id="hero-name">Student</span> 👋<br>Let's crunch<br>your grades.</h1>
+        <p>Use the calculators below to compute your SGPA for any semester or your overall CGPA across all semesters.</p>
+      </div>
+      <div class="hero-cards">
+        <div class="mini-card">
+          <div class="mini-card-icon" style="background:rgba(59,130,246,0.12)">📚</div>
+          <div class="mini-card-val" id="dash-sem">—</div>
+          <div class="mini-card-label">Current Sem</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon" style="background:rgba(6,214,160,0.12)">🏛️</div>
+          <div class="mini-card-val" style="font-size:16px;-webkit-text-fill-color:var(--accent2);" id="dash-branch">—</div>
+          <div class="mini-card-label">Department</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon" style="background:rgba(247,37,133,0.12)">⭐</div>
+          <div class="mini-card-val" id="dash-sgpa">—</div>
+          <div class="mini-card-label">Last SGPA</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon" style="background:rgba(255,190,0,0.12)">🎯</div>
+          <div class="mini-card-val" id="dash-cgpa">—</div>
+          <div class="mini-card-label">Calc. CGPA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULATORS -->
+  <div class="calc-section">
+    <div class="section-header">
+      <div class="section-tag">✦ Calculators</div>
+      <div class="section-title">SGPA &amp; CGPA</div>
+    </div>
+
+    <div class="calc-grid">
+
+      <!-- ── SGPA ── -->
+      <div class="calc-card">
+        <div class="calc-card-header">
+          <div class="calc-icon" style="background:rgba(6,214,160,0.12)">📐</div>
+          <div>
+            <div class="calc-title">SGPA Calculator</div>
+            <div class="calc-sub">Semester Grade Point Average</div>
+          </div>
+        </div>
+
+        <div class="subjects-header">
+          <div class="col-label">Subject</div>
+          <div class="col-label">Credits</div>
+          <div class="col-label">Grade Points</div>
+          <div></div>
+        </div>
+
+        <div class="subjects-area" id="subjects-list"></div>
+
+        <button class="btn-add-sub" onclick="addSubject()">+ Add Subject</button>
+
+        <button class="btn-calc" onclick="calcSGPA()">Calculate SGPA</button>
+
+        <div class="result-box" id="sgpa-result">
+          <div class="result-label">Your SGPA</div>
+          <div class="result-value" id="sgpa-val">0.00</div>
+          <div class="result-grade" id="sgpa-grade"></div>
+        </div>
+      </div>
+
+      <!-- ── CGPA ── -->
+      <div class="calc-card">
+        <div class="calc-card-header">
+          <div class="calc-icon" style="background:rgba(247,37,133,0.12)">🎓</div>
+          <div>
+            <div class="calc-title">CGPA Calculator</div>
+            <div class="calc-sub">Cumulative Grade Point Average</div>
+          </div>
+        </div>
+
+        <div class="sem-control">
+          <label>Number of Semesters:</label>
+          <input class="sem-input" id="sem-count" type="number" min="2" max="8" value="4">
+          <button class="btn-gen-sems" onclick="genSemFields()">Generate</button>
+        </div>
+
+        <div class="sem-rows" id="sem-rows"></div>
+
+        <button class="btn-cgpa" onclick="calcCGPA()">Calculate CGPA</button>
+
+        <div class="cgpa-result-box" id="cgpa-result">
+          <div class="result-label">Your CGPA</div>
+          <div class="cgpa-value" id="cgpa-val">0.00</div>
+          <div class="result-grade" id="cgpa-grade"></div>
+          <div class="sem-breakdown" id="sem-breakdown"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GRADE REFERENCE -->
+    <div class="grade-ref">
+      <div class="grade-ref-title">📊 Grade Point Reference (10-Point Scale)</div>
+      <table class="grade-table">
+        <thead>
+          <tr>
+            <th>Grade</th>
+            <th>Points</th>
+            <th>Marks Range</th>
+            <th>Performance</th>
+          </tr>
+        </thead>
+        <tbody id="grade-tbody"></tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
